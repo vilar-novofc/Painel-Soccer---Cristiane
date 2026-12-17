@@ -41,6 +41,7 @@
   .btn-excel-full{display:block;text-decoration:none;padding:15px;background:#1a9e3f;color:#fff;border-radius:14px;font-weight:900;text-align:center;font-size:14px;margin-top:14px}
   .vazio{text-align:center;padding:32px;color:#888;font-size:14px;line-height:1.6}
   #debug{display:none;background:#fff3cd;border:2px solid #e6a800;border-radius:14px;padding:14px;font-size:12px;line-height:1.6;margin-bottom:14px}
+  .btn-todos{width:100%;padding:13px;background:#ffcc00;color:#0a3d1a;border:none;border-radius:12px;font-weight:900;cursor:pointer;margin-bottom:12px}
 </style>
 </head>
 <body>
@@ -49,125 +50,54 @@
   <div class="saudacao"><div><h2>Olá, Cristiane! 👋</h2><p>Hoje é <b id="hojeTexto">Terça-feira</b><br><b id="treinoHoje">Tem treino hoje</b></p></div><div class="data-box"><b id="diaNum">--</b><span id="mesTexto">--</span></div></div>
   <div id="debug"></div>
   <div class="resumo"><div class="mini"><b id="total">0</b><span>Total Alunos</span></div><div class="mini presente"><b id="presentesHoje">0</b><span>Presentes Hoje</span></div><div class="mini alerta"><b id="faltasHoje">0</b><span>Faltas Hoje</span></div></div>
-  <div class="card"><h2>⚽ Alunos por Sub <span style="font-size:11px;background:#eef2ee;padding:5px 9px;border-radius:20px;color:#555" id="totalSub">0 alunos</span></h2><p class="sub">Toca no Sub pra filtrar a lista lá embaixo</p><div class="subs-grid"><div class="sub-box" data-sub="Sub 9" onclick="filtrarSub('Sub 9')"><b id="c9">0</b><span>Sub 9</span></div><div class="sub-box" data-sub="Sub 11" onclick="filtrarSub('Sub 11')"><b id="c11">0</b><span>Sub 11</span></div><div class="sub-box" data-sub="Sub 13" onclick="filtrarSub('Sub 13')"><b id="c13">0</b><span>Sub 13</span></div><div class="sub-box" data-sub="Sub 15" onclick="filtrarSub('Sub 15')"><b id="c15">0</b><span>Sub 15</span></div><div class="sub-box" data-sub="Sub 17" onclick="filtrarSub('Sub 17')"><b id="c17">0</b><span>Sub 17</span></div></div></div>
+  <div class="card"><h2>⚽ Alunos por Sub <span style="font-size:11px;background:#eef2ee;padding:5px 9px;border-radius:20px;color:#555" id="totalSub">0 alunos</span></h2><p class="sub">Toca no Sub pra filtrar a lista lá embaixo. Sub calculado pelo ano de nascimento.</p><div class="subs-grid"><div class="sub-box" data-sub="Sub 9" onclick="filtrarSub('Sub 9')"><b id="c9">0</b><span>Sub 9<br><small>2017-19</small></span></div><div class="sub-box" data-sub="Sub 11" onclick="filtrarSub('Sub 11')"><b id="c11">0</b><span>Sub 11<br><small>2015-16</small></span></div><div class="sub-box" data-sub="Sub 13" onclick="filtrarSub('Sub 13')"><b id="c13">0</b><span>Sub 13<br><small>2013-14</small></span></div><div class="sub-box" data-sub="Sub 15" onclick="filtrarSub('Sub 15')"><b id="c15">0</b><span>Sub 15<br><small>2011-12</small></span></div><div class="sub-box" data-sub="Sub 17" onclick="filtrarSub('Sub 17')"><b id="c17">0</b><span>Sub 17<br><small>2009-10</small></span></div></div><p style="text-align:center;margin-top:10px"><button onclick="filtrarSub('Todos')" style="background:none;border:none;color:#0a3d1a;font-weight:800;cursor:pointer;text-decoration:underline;font-size:12px">Mostrar Todos</button></p></div>
   <div class="card"><h2>👕 Uniformes para pedir</h2><p class="sub">Somado automaticamente. É só mostrar pro fornecedor.</p><div class="uni-grid"><div class="uni-box"><b id="uP">0</b><span>P</span></div><div class="uni-box"><b id="uM">0</b><span>M</span></div><div class="uni-box"><b id="uG">0</b><span>G</span></div><div class="uni-box"><b id="uGG">0</b><span>GG</span></div></div></div>
-  <div class="card"><h2>⚠️ Precisa de atenção</h2><p class="sub">Alunos com frequência abaixo de 50%</p><div id="alertaLista"><p style="font-size:13px;color:#888">Carregando...</p></div></div>
+  <div class="card"><h2>⚠️ Precisa de atenção</h2><p class="sub">Alunos com frequência abaixo de 50% - só conta Terça e Quinta</p><div id="alertaLista"><p style="font-size:13px;color:#888">Carregando...</p></div></div>
   <div class="busca"><input type="text" id="busca" placeholder="🔍 Buscar aluno por nome..." oninput="atualizarLista()"><button class="btn-atualizar" onclick="carregar(true)">🔄 Atualizar</button></div>
   <div class="filtros-especiais"><button id="btnTodos" class="ativo" onclick="setFiltroEspecial('Todos')">Todos</button><button id="btnFaltou" onclick="setFiltroEspecial('Faltou Hoje')">❌ Faltaram Hoje</button><button id="btnPresente" onclick="setFiltroEspecial('Presente Hoje')">✅ Presentes Hoje</button><button id="btnPendente" onclick="setFiltroEspecial('Sem Chamada')">⏳ Sem Chamada</button></div>
-  <div class="card" style="padding:14px 18px"><h2>📋 Chamada de Hoje • <span id="tituloFiltro" style="color:#0a3d1a">Todos</span></h2><p class="sub" style="margin:4px 0 0">Marca Presente ou Faltou. Se clicar errado, clica em Desfazer.</p></div>
+  <div class="card" style="padding:14px 18px"><h2>📋 Chamada de Hoje • <span id="tituloFiltro" style="color:#0a3d1a">Todos</span></h2><p class="sub" style="margin:4px 0 0">Marca Presente ou Faltou. Vai aparecer no Excel do lado da Observação.</p></div>
+  <button class="btn-todos" onclick="marcarTodosPresentes()">✅ MARCAR TODOS COMO PRESENTES (desse filtro)</button>
   <div id="lista"><div style="text-align:center;padding:30px">Carregando alunos... ⏳</div></div>
   <a class="btn-excel-full" href="https://docs.google.com/spreadsheets/d/1U4uB3hFz7w2b1g0Z2X3Y4Z5A6B7C8D9E0F" target="_blank">📊 ABRIR PLANILHA COMPLETA NO EXCEL</a>
   <p style="text-align:center;font-size:11px;color:#999;margin-top:12px">VN Gestor • Uso exclusivo da Coordenação - Cristiane • Vilar Novo FC • (21) 98381-2244</p>
 </div>
 <script>
-  // ✅ LINK NOVO - ATUALIZADO AGORA
+  // 👇 TROCA PELO LINK NOVO DA SUA IMPLANTAÇÃO
   const URL_BASE = "https://script.google.com/macros/s/AKfycbx4QPXCazaOIyPiqsd_3eOcEzCca_SJ-aBL2fpaFMwfr_-CoznpE1ZTwN6jO4DiBMyT/exec";
   let todosAlunos = [];
   let filtroSub = "Todos";
   let filtroEspecial = "Todos";
+  function calcularSubPeloAno(ano){ ano=parseInt(ano); if(ano>=2017&&ano<=2019) return "Sub 9"; if(ano>=2015&&ano<=2016) return "Sub 11"; if(ano>=2013&&ano<=2014) return "Sub 13"; if(ano>=2011&&ano<=2012) return "Sub 15"; if(ano>=2009&&ano<=2010) return "Sub 17"; return "Fora"; }
   function hojeKey(){ const d=new Date(); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,'0')+"-"+String(d.getDate()).padStart(2,'0'); }
   function getChamadaHoje(){ return JSON.parse(localStorage.getItem("chamada_"+hojeKey())||"{}"); }
   function salvarChamada(o){ localStorage.setItem("chamada_"+hojeKey(), JSON.stringify(o)); }
-  function getFreq(){ return JSON.parse(localStorage.getItem("freqVilarNovo")||"{}"); }
-  function salvarFreq(f){ localStorage.setItem("freqVilarNovo", JSON.stringify(f)); }
-  function getFreqAluno(n){ const f=getFreq(); if(!f[n]) f[n]={presente:0,total:0}; return f[n]; }
-  function calcPct(n){ const f=getFreqAluno(n); if(f.total===0) return 100; return Math.round((f.presente/f.total)*100); }
+  // % agora vem do Excel (só Terça e Quinta). Se ainda não veio, usa 100%
+  function calcPct(a){ if(a.frequencia!==undefined && a.frequencia!==null) return parseInt(a.frequencia); return 100; }
   function corFreq(p){ if(p>=80) return "verde"; if(p>=50) return "amarelo"; return "vermelho"; }
+  function enviarPresenca(n, tipo){
+    const aluno = todosAlunos.find(x=>String(x.n)===String(n));
+    fetch(URL_BASE, {method:"POST", mode:"no-cors", headers:{"Content-Type":"application/json"}, body: JSON.stringify({acao:"presenca", tipo:"presenca", alunoId:n, alunoNome: aluno?aluno.nome:"", status:tipo, data:hojeKey(), dataHora:new Date().toLocaleString("pt-BR")})}).catch(()=>{});
+  }
   function marcar(n, tipo){
-    const chamada=getChamadaHoje(); const anterior=chamada[n];
-    const freq=getFreq(); if(!freq[n]) freq[n]={presente:0,total:0};
-    if(anterior==="presente"){ freq[n].total-=1; freq[n].presente-=1; }
-    if(anterior==="falta"){ freq[n].total-=1; }
-    if(tipo==="presente"){ freq[n].total+=1; freq[n].presente+=1; }
-    if(tipo==="falta"){ freq[n].total+=1; }
-    chamada[n]=tipo; salvarChamada(chamada); salvarFreq(freq); atualizar();
+    const chamada=getChamadaHoje(); chamada[n]=tipo; salvarChamada(chamada); enviarPresenca(n, tipo); atualizar();
+    // Atualiza a % na tela na hora, sem esperar o Excel
+    setTimeout(()=>carregar(false), 1500);
   }
   function desfazer(n){
-    const chamada=getChamadaHoje(); const anterior=chamada[n]; if(!anterior) return;
-    const freq=getFreq(); if(!freq[n]) freq[n]={presente:0,total:0};
-    if(anterior==="presente"){ freq[n].total-=1; freq[n].presente-=1; }
-    if(anterior==="falta"){ freq[n].total-=1; }
-    delete chamada[n]; salvarChamada(chamada); salvarFreq(freq); atualizar();
+    const chamada=getChamadaHoje(); if(!chamada[n]) return; delete chamada[n]; salvarChamada(chamada); atualizar();
   }
-  const hoje=new Date();
-  const dias=["Domingo","Segunda-feira","Terça-feira","Quarta-feira","Quinta-feira","Sexta-feira","Sábado"];
-  const meses=["Jan","Fev","Mar","Abr","Mai","Jun","Jul","Ago","Set","Out","Nov","Dez"];
-  document.getElementById("hojeTexto").textContent=dias[hoje.getDay()];
-  document.getElementById("diaNum").textContent=hoje.getDate();
-  document.getElementById("mesTexto").textContent=meses[hoje.getMonth()];
-  const temTreino=hoje.getDay()===2||hoje.getDay()===4;
-  document.getElementById("treinoHoje").textContent=temTreino?"Tem treino hoje • Terça e Quinta":"Hoje não tem treino • Próximo: "+(hoje.getDay()<2?"Terça":hoje.getDay()<4?"Quinta":"Terça");
-  async function carregar(forcar){
-    document.getElementById("lista").innerHTML="<div style='text-align:center;padding:30px'>Carregando alunos... ⏳</div>";
-    document.getElementById("debug").style.display="none";
-    const url = URL_BASE + "?v=" + Date.now();
-    try{
-      const res = await fetch(url);
-      const texto = await res.text();
-      let json;
-      try{ json = JSON.parse(texto); } catch(e){
-        throw new Error("O Excel não devolveu JSON. Vai em Implantar > Nova versão > Qualquer pessoa.");
-      }
-      todosAlunos = json.alunos || [];
-      if(todosAlunos.length===0){
-        document.getElementById("debug").style.display="block";
-        document.getElementById("debug").innerHTML="⚠️ <b>Conectou, mas a planilha voltou vazia.</b><br>Confere se tem nome na coluna C da planilha.";
-      }
-      atualizar();
-    }catch(e){
-      document.getElementById("lista").innerHTML="<div class='vazio'>Não conseguiu conectar no Excel.<br>Clica em Atualizar de novo.</div>";
-      document.getElementById("debug").style.display="block";
-      document.getElementById("debug").innerHTML="❌ <b>Erro:</b><br>"+e.message;
-    }
-  }
+  function marcarTodosPresentes(){ let lista = todosAlunos.filter(a=>filtroSub==="Todos"||a.sub===filtroSub); if(!lista.length){ alert("Nenhum aluno nesse filtro"); return; } if(!confirm("Marcar "+lista.length+" alunos como PRESENTES hoje?")) return; lista.forEach(a=>marcar(a.n, "presente")); alert("✅ "+lista.length+" marcados como presentes! Vai aparecer no Excel do lado da Observação."); }
+  const hoje=new Date(); const dias=["Domingo","Segunda-feira","Terça-feira","Quarta-feira","Quinta-feira","Sexta-feira","Sábado"]; const meses=["Jan","Fev","Mar","Abr","Mai","Jun","Jul","Ago","Set","Out","Nov","Dez"];
+  document.getElementById("hojeTexto").textContent=dias[hoje.getDay()]; document.getElementById("diaNum").textContent=hoje.getDate(); document.getElementById("mesTexto").textContent=meses[hoje.getMonth()];
+  const temTreino=hoje.getDay()===2||hoje.getDay()===4; document.getElementById("treinoHoje").textContent=temTreino?"Tem treino hoje • Terça e Quinta":"Hoje não tem treino • Próximo: "+(hoje.getDay()<2?"Terça":hoje.getDay()<4?"Quinta":"Terça");
+  async function carregar(forcar){ document.getElementById("lista").innerHTML="<div style='text-align:center;padding:30px'>Carregando alunos... ⏳</div>"; document.getElementById("debug").style.display="none"; const url = URL_BASE + "?v=" + Date.now(); try{ const res = await fetch(url); const texto = await res.text(); let json; try{ json = JSON.parse(texto); }catch(e){ throw new Error("O Excel não devolveu JSON. Vai em Implantar > Nova versão > Qualquer pessoa."); } todosAlunos = (json.alunos || []).map((a,i)=>{ // Recalcula Sub se tiver ano
+    let ano = a.anoNascimento || ""; let subFinal = ano ? calcularSubPeloAno(ano) : a.sub; if(!subFinal) subFinal = a.sub; return {...a, sub: subFinal, subAntigo: a.sub}; }); if(todosAlunos.length===0){ document.getElementById("debug").style.display="block"; document.getElementById("debug").innerHTML="⚠️ <b>Conectou, mas a planilha voltou vazia.</b><br>Confere se tem nome na coluna C da planilha."; } atualizar(); }catch(e){ document.getElementById("lista").innerHTML="<div class='vazio'>Não conseguiu conectar no Excel.<br>Clica em Atualizar de novo.</div>"; document.getElementById("debug").style.display="block"; document.getElementById("debug").innerHTML="❌ <b>Erro:</b><br>"+e.message; } }
   function contar(s){ return todosAlunos.filter(a=>a.sub===s).length; }
   function contarTam(t){ return todosAlunos.filter(a=>a.tamanho===t).length; }
   function filtrarSub(s){ filtroSub=s; document.querySelectorAll(".sub-box").forEach(b=>b.classList.toggle("ativo", b.dataset.sub===s)); atualizarLista(); }
   function setFiltroEspecial(f){ filtroEspecial=f; document.getElementById("btnTodos").classList.toggle("ativo", f==="Todos"); document.getElementById("btnFaltou").classList.toggle("alerta-ativo", f==="Faltou Hoje"); document.getElementById("btnPresente").classList.toggle("ativo", f==="Presente Hoje"); document.getElementById("btnPendente").classList.toggle("ativo", f==="Sem Chamada"); atualizarLista(); }
-  function atualizar(){
-    const chamada=getChamadaHoje(); let presentes=0, faltas=0;
-    todosAlunos.forEach(a=>{ if(chamada[a.n]==="presente") presentes++; if(chamada[a.n]==="falta") faltas++; });
-    document.getElementById("total").textContent=todosAlunos.length;
-    document.getElementById("totalSub").textContent=todosAlunos.length+" alunos";
-    document.getElementById("presentesHoje").textContent=presentes;
-    document.getElementById("faltasHoje").textContent=faltas;
-    document.getElementById("c9").textContent=contar("Sub 9");
-    document.getElementById("c11").textContent=contar("Sub 11");
-    document.getElementById("c13").textContent=contar("Sub 13");
-    document.getElementById("c15").textContent=contar("Sub 15");
-    document.getElementById("c17").textContent=contar("Sub 17");
-    document.getElementById("uP").textContent=contarTam("P");
-    document.getElementById("uM").textContent=contarTam("M");
-    document.getElementById("uG").textContent=contarTam("G");
-    document.getElementById("uGG").textContent=contarTam("GG");
-    const baixa=todosAlunos.filter(a=>calcPct(a.n)<50 && getFreqAluno(a.n).total>0);
-    const divAlerta=document.getElementById("alertaLista");
-    if(baixa.length===0){ divAlerta.innerHTML="<p style='font-size:13px;color:#1a9e3f;font-weight:700'>✅ Nenhum aluno com frequência baixa. Todo mundo indo bem!</p>"; }
-    else{ divAlerta.innerHTML=baixa.map(a=>`<div style="display:flex;justify-content:space-between;align-items:center;background:#fff0f0;border-radius:12px;padding:11px 12px;margin-bottom:8px"><div><b style="font-size:13px">${a.nome}</b><p style="font-size:12px;color:#777">${a.sub} • ${calcPct(a.n)}% de frequência</p></div><a href="https://wa.me/55${String(a.telResp).replace(/\D/g,'')}?text=Oi!%20Sou%20a%20Cristiane%20do%20Vilar%20Novo%20FC." target="_blank" style="background:#25D366;color:#fff;text-decoration:none;padding:8px 11px;border-radius:20px;font-size:11px;font-weight:800">💬 Avisar</a></div>`).join(""); }
-    atualizarLista();
-  }
-  function atualizarLista(){
-    document.getElementById("tituloFiltro").textContent=filtroSub==="Todos"?filtroEspecial:filtroSub;
-    const busca=document.getElementById("busca").value.toLowerCase();
-    const chamada=getChamadaHoje();
-    let lista=todosAlunos.filter(a=>filtroSub==="Todos"||a.sub===filtroSub);
-    if(filtroEspecial==="Faltou Hoje") lista=lista.filter(a=>chamada[a.n]==="falta");
-    if(filtroEspecial==="Presente Hoje") lista=lista.filter(a=>chamada[a.n]==="presente");
-    if(filtroEspecial==="Sem Chamada") lista=lista.filter(a=>!chamada[a.n]);
-    if(busca) lista=lista.filter(a=>a.nome.toLowerCase().includes(busca));
-    const div=document.getElementById("lista");
-    if(lista.length===0){ div.innerHTML="<div class='vazio'>Nenhum aluno aqui.<br>Quando alguém se cadastrar, aparece na hora! ⚽</div>"; return; }
-    div.innerHTML=lista.map(a=>{
-      const pct=calcPct(a.n); const cor=corFreq(pct); const f=getFreqAluno(a.n);
-      const status=chamada[a.n];
-      const inicial=a.nome?a.nome.trim()[0].toUpperCase():"?";
-      const corBarra=cor==="verde"?"#1a9e3f":cor==="amarelo"?"#e6a800":"#d92d20";
-      const classeStatus=status==="presente"?"presente-hoje":status==="falta"?"faltou-hoje":"";
-      const textoStatus=status==="presente"?"✅ Presente hoje":status==="falta"?"❌ Faltou hoje":"⏳ Sem chamada hoje";
-      const classeBadgeStatus=status==="presente"?"presente":status==="falta"?"falta":"pendente";
-      return `<div class="aluno ${classeStatus}"><div class="aluno-top"><div style="display:flex;gap:10px;flex:1"><div class="inicial">${inicial}</div><div class="info"><b>#${a.n} - ${a.nome}</b><p>${a.sub} • ${a.idade} anos • 👕 ${a.tamanho}</p><p>📞 Resp: ${a.telResp} • Aluno: ${a.telAluno}</p>${a.obs?`<p class="obs">⚠️ ${a.obs}</p>`:""}</div></div><span class="freq-badge ${cor}">${pct}%</span></div><div class="barra"><div class="barra-fill" style="width:${pct}%;background:${corBarra}"></div></div><div class="freq-info"><span>Presente em ${f.presente} de ${f.total} treinos</span><span>${pct}% de frequência</span></div><span class="status-hoje ${classeBadgeStatus}">${textoStatus}</span><div class="botoes"><button class="btn-p" onclick="marcar(${a.n}, 'presente')">✅ PRESENTE</button><button class="btn-f" onclick="marcar(${a.n}, 'falta')">❌ FALTOU</button>${status?`<button class="btn-desfazer" onclick="desfazer(${a.n})">↩ Desfazer</button>`:""}</div><div class="acoes"><a class="btn-wa" href="https://wa.me/55${String(a.telResp).replace(/\D/g,'')}?text=Oi!%20Sou%20a%20Cristiane%20do%20Vilar%20Novo%20FC,%20sobre%20o%20${encodeURIComponent(a.nome)}" target="_blank">💬 WhatsApp Resp</a><a class="btn-ligar" href="tel:${a.telResp}">📞 Ligar</a></div></div>`;
-    }).join("");
-  }
+  function atualizar(){ const chamada=getChamadaHoje(); let presentes=0, faltas=0; todosAlunos.forEach(a=>{ if(chamada[a.n]==="presente") presentes++; if(chamada[a.n]==="falta") faltas++; }); document.getElementById("total").textContent=todosAlunos.length; document.getElementById("totalSub").textContent=todosAlunos.length+" alunos"; document.getElementById("presentesHoje").textContent=presentes; document.getElementById("faltasHoje").textContent=faltas; document.getElementById("c9").textContent=contar("Sub 9"); document.getElementById("c11").textContent=contar("Sub 11"); document.getElementById("c13").textContent=contar("Sub 13"); document.getElementById("c15").textContent=contar("Sub 15"); document.getElementById("c17").textContent=contar("Sub 17"); document.getElementById("uP").textContent=contarTam("P"); document.getElementById("uM").textContent=contarTam("M"); document.getElementById("uG").textContent=contarTam("G"); document.getElementById("uGG").textContent=contarTam("GG"); const baixa=todosAlunos.filter(a=>calcPct(a)<50); const divAlerta=document.getElementById("alertaLista"); if(baixa.length===0){ divAlerta.innerHTML="<p style='font-size:13px;color:#1a9e3f;font-weight:700'>✅ Nenhum aluno com frequência baixa. Todo mundo indo bem!</p>"; } else{ divAlerta.innerHTML=baixa.map(a=>`<div style="display:flex;justify-content:space-between;align-items:center;background:#fff0f0;border-radius:12px;padding:11px 12px;margin-bottom:8px"><div><b style="font-size:13px">${a.nome}</b><p style="font-size:12px;color:#777">${a.sub} • ${calcPct(a)}% de frequência (só Ter/Qui)</p></div><a href="https://wa.me/55${String(a.telResp).replace(/\D/g,'')}?text=Oi!%20Sou%20a%20Cristiane%20do%20Vilar%20Novo%20FC." target="_blank" style="background:#25D366;color:#fff;text-decoration:none;padding:8px 11px;border-radius:20px;font-size:11px;font-weight:800">💬 Avisar</a></div>`).join(""); } atualizarLista(); }
+  function atualizarLista(){ document.getElementById("tituloFiltro").textContent=filtroSub==="Todos"?filtroEspecial:filtroSub; const busca=document.getElementById("busca").value.toLowerCase(); const chamada=getChamadaHoje(); let lista=todosAlunos.filter(a=>filtroSub==="Todos"||a.sub===filtroSub); if(filtroEspecial==="Faltou Hoje") lista=lista.filter(a=>chamada[a.n]==="falta"); if(filtroEspecial==="Presente Hoje") lista=lista.filter(a=>chamada[a.n]==="presente"); if(filtroEspecial==="Sem Chamada") lista=lista.filter(a=>!chamada[a.n]); if(busca) lista=lista.filter(a=>a.nome.toLowerCase().includes(busca)); const div=document.getElementById("lista"); if(lista.length===0){ div.innerHTML="<div class='vazio'>Nenhum aluno aqui.<br>Quando alguém se cadastrar, aparece na hora! ⚽</div>"; return; } div.innerHTML=lista.map(a=>{ const pct=calcPct(a); const cor=corFreq(pct); const status=chamada[a.n]; const inicial=a.nome?a.nome.trim()[0].toUpperCase():"?"; const corBarra=cor==="verde"?"#1a9e3f":cor==="amarelo"?"#e6a800":"#d92d20"; const classeStatus=status==="presente"?"presente-hoje":status==="falta"?"faltou-hoje":""; const textoStatus=status==="presente"?"✅ Presente hoje":status==="falta"?"❌ Faltou hoje":"⏳ Sem chamada hoje"; const classeBadgeStatus=status==="presente"?"presente":status==="falta"?"falta":"pendente"; const avisoSub = (a.subAntigo && a.subAntigo!==a.sub && a.anoNascimento) ? `<p style="font-size:11px;color:#e6a800;font-weight:800">⚠️ Sub corrigido: era ${a.subAntigo}, agora é ${a.sub} (nasc. ${a.anoNascimento})</p>` : `<p style="font-size:11px;color:#888">Nasc: ${a.anoNascimento||a.nascimento||"?"} • Sub pelo ano de nascimento</p>`; const presencaTexto = a.presencaHoje ? `<p style="font-size:11px;color:#1a9e3f;font-weight:700">📋 No Excel: ${a.presencaHoje}</p>` : ""; return `<div class="aluno ${classeStatus}"><div class="aluno-top"><div style="display:flex;gap:10px;flex:1"><div class="inicial">${inicial}</div><div class="info"><b>#${a.n} - ${a.nome}</b><p>${a.sub} • ${a.idade} anos • 👕 ${a.tamanho}</p><p>📞 Resp: ${a.telResp} • Aluno: ${a.telAluno}</p>${avisoSub}${presencaTexto}${a.obs?`<p class="obs">⚠️ ${a.obs}</p>`:""}</div></div><span class="freq-badge ${cor}">${pct}%</span></div><div class="barra"><div class="barra-fill" style="width:${pct}%;background:${corBarra}"></div></div><div class="freq-info"><span>Presente em ${a.presentes||0} de ${a.totalTreinos||0} treinos (Ter/Qui)</span><span>${pct}% de frequência</span></div><span class="status-hoje ${classeBadgeStatus}">${textoStatus}</span><div class="botoes"><button class="btn-p" onclick="marcar(${a.n}, 'presente')">✅ PRESENTE</button><button class="btn-f" onclick="marcar(${a.n}, 'falta')">❌ FALTOU</button>${status?`<button class="btn-desfazer" onclick="desfazer(${a.n})">↩ Desfazer</button>`:""}</div><div class="acoes"><a class="btn-wa" href="https://wa.me/55${String(a.telResp).replace(/\D/g,'')}?text=Oi!%20Sou%20a%20Cristiane%20do%20Vilar%20Novo%20FC,%20sobre%20o%20${encodeURIComponent(a.nome)}" target="_blank">💬 WhatsApp Resp</a><a class="btn-ligar" href="tel:${a.telResp}">📞 Ligar</a></div></div>`; }).join(""); }
   window.onload=()=>carregar(false);
 </script>
 </body>
